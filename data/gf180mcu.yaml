@@ -1,0 +1,10 @@
+DESIGN_NAME: poly1305
+PDK: gf180mcuD
+VERILOG_FILES:
+  - dir::../src/rtl/poly1305.v
+  - dir::../src/rtl/poly1305_core.v
+  - dir::../src/rtl/poly1305_final.v
+  - dir::../src/rtl/poly1305_mulacc.v
+  - dir::../src/rtl/poly1305_pblock.v
+CLOCK_PORT: clk
+CLOCK_PERIOD: 100 # ns (10 MHz)

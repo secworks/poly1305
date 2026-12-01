@@ -1,6 +1,19 @@
 # poly1305
 Hardware implementation of the Poly1305 [1] message authentication function.
 
+### Actions
+[![Icarus Verilog](https://github.com/secworks/poly1305/actions/workflows/icarus.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/poly1305/actions/workflows/icarus.yml)
+[![Verilator lint](https://github.com/secworks/poly1305/actions/workflows/verilator.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/poly1305/actions/workflows/verilator.yml)
+[![Lattice iCE40](https://github.com/secworks/poly1305/actions/workflows/ice40.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/poly1305/actions/workflows/ice40.yml)
+[![Lattice ECP5](https://github.com/secworks/poly1305/actions/workflows/ecp5.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/poly1305/actions/workflows/ecp5.yml)
+[![Gowin](https://github.com/secworks/poly1305/actions/workflows/gowin.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/poly1305/actions/workflows/gowin.yml)
+[![AMD Artix-7](https://github.com/secworks/poly1305/actions/workflows/artix7.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/poly1305/actions/workflows/artix7.yml)
+[![LibreLane SKY130](https://github.com/secworks/poly1305/actions/workflows/sky130.yml/badge.svg?branch=master&event=workflow_dispatch)](https://github.com/secworks/poly1305/actions/workflows/sky130.yml)
+[![LibreLane GF180MCU](https://github.com/secworks/poly1305/actions/workflows/gf180mcu.yml/badge.svg?branch=master&event=workflow_dispatch)](https://github.com/secworks/poly1305/actions/workflows/gf180mcu.yml)
+[![actionlint](https://github.com/secworks/poly1305/actions/workflows/actionlint.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/poly1305/actions/workflows/actionlint.yml)
+
+[![FuseSoC](https://img.shields.io/badge/Powered%20by-FuseSoC-blue)](https://github.com/olofk/fusesoc)
+[![Edalize](https://img.shields.io/badge/Powered%20by-Edalize-blue)](https://github.com/olofk/edalize)
 
 ## Status
 Core completed. Core works but have not been used in any design. **Use

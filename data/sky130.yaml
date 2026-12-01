@@ -1,0 +1,13 @@
+DESIGN_NAME: poly1305
+PDK: sky130A
+VERILOG_FILES:
+  - dir::../src/rtl/poly1305.v
+  - dir::../src/rtl/poly1305_core.v
+  - dir::../src/rtl/poly1305_final.v
+  - dir::../src/rtl/poly1305_mulacc.v
+  - dir::../src/rtl/poly1305_pblock.v
+CLOCK_PORT: clk
+CLOCK_PERIOD: 25.9
+FP_CORE_UTIL: 20
+MAX_FANOUT_CONSTRAINT: 8
+PL_TARGET_DENSITY_PCT: 25
