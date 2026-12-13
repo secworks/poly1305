@@ -65,7 +65,7 @@ need to read words in the API to get status and the generated MAC tag.
 The latency for each operation is:
 
 * init: 2 cycles
-* next: 15 cycles
+* next: 17 cycles
 * finish: 9 cycles
 
 

@@ -1523,6 +1523,57 @@ module tb_poly1305_core();
 
 
   //----------------------------------------------------------------
+  // test_carry_chain;
+  //
+  // One 16 byte block where a carry must ripple through all
+  // limbs of the partial reduction before the result is ready.
+  // Expected MACs computed with RFC 8439 section 2.5.1.
+  //----------------------------------------------------------------
+  task test_carry_chain(input [255 : 0] key, input [127 : 0] block,
+                        input [127 : 0] expected);
+    begin : test_carry_chain
+      $display("*** test_carry_chain started.\n");
+      inc_tc_ctr();
+
+      tb_key   = key;
+      tb_block = 128'h0;
+      #(2 * CLK_PERIOD);
+
+      tb_init = 1;
+      #(CLK_PERIOD);
+      tb_init = 0;
+      wait_ready();
+      #(CLK_PERIOD);
+
+      tb_block    = block;
+      tb_blocklen = 5'h10;
+      tb_next     = 1;
+      #(CLK_PERIOD);
+      tb_next = 0;
+      wait_ready();
+      #(CLK_PERIOD);
+
+      tb_finish = 1;
+      #(CLK_PERIOD);
+      tb_finish = 0;
+      wait_ready();
+      #(CLK_PERIOD);
+
+      if (tb_mac == expected)
+        $display("*** test_carry_chain: Correct MAC generated.");
+      else begin
+        $display("*** test_carry_chain: Error. Incorrect MAC generated.");
+        $display("*** test_carry_chain: Expected: 0x%032x", expected);
+        $display("*** test_carry_chain: Got:      0x%032x", tb_mac);
+        error_ctr = error_ctr + 1;
+      end
+
+      $display("*** test_carry_chain completed.\n");
+    end
+  endtask // test_carry_chain
+
+
+  //----------------------------------------------------------------
   // main
   //
   // The main test functionality.
@@ -1556,6 +1607,12 @@ module tb_poly1305_core();
       testcase_11();
       testcase_12();
       testcase_long();
+      test_carry_chain(256'h00000000_00000000_00000000_0c3eb604_00000000_00000000_00000000_00000000,
+                       128'h23b56e52_b57aac58_2a000a91_25787ef2,
+                       128'h00000000_00000000_00000000_6706690b);
+      test_carry_chain(256'hbf8e9b0d_6070860c_385dc10e_a8baa40d_00000000_00000000_00000000_00000000,
+                       128'h48b6f1d3_dc59b77f_69db9632_4a8812dc,
+                       128'h04000000_00000000_00000000_29ef6b28);
 
       display_test_results();
 
