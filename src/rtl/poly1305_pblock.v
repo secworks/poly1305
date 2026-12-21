@@ -72,7 +72,7 @@ module poly1305_pblock(
   // Parameters and symbolic values.
   //----------------------------------------------------------------
   localparam PRE_CYCLES  = 4'h1;
-  localparam POST_CYCLES = 4'h2;
+  localparam POST_CYCLES = 4'h4;
 
   localparam CTRL_IDLE      = 4'h0;
   localparam CTRL_PRE_WAIT  = 4'h1;
